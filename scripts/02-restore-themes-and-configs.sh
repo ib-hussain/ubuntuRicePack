@@ -1,9 +1,7 @@
 #!/usr/bin/env bash
-# Restore repository-owned user configuration and appearance assets.
-#
-# This stage copies files only. GNOME/dconf settings are applied by stage 05,
-# terminal startup files by stage 03, wallpapers by stage 06, and VS Code data
-# by stage 07. Keeping those responsibilities separate makes reruns predictable.
+# Reconcile the few configuration details that are not represented directly by
+# the captured home-directory tree. The complete user configuration itself is
+# restored first by 00-restore-home-directory.sh.
 
 set -Eeuo pipefail
 IFS=$'\n\t'
@@ -13,15 +11,15 @@ SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 source "$SCRIPT_DIR/00-common.sh"
 
 INSTALL_MODE="${RICE_INSTALL_MODE:-auto}"
-RESTORE_CLUSTER_WORK="${RESTORE_CLUSTER_WORK:-1}"
 REPORT_FILE=""
 
 usage() {
     cat <<'USAGE'
 Usage: 02-restore-themes-and-configs.sh [--mode auto|desktop|wsl]
 
-Environment:
-  RESTORE_CLUSTER_WORK=0   Do not copy cluster-work into ~/Downloads.
+The captured home-dir/ tree is restored by the first installer stage. This
+stage validates that copy, maintains the legacy ~/.themes compatibility link,
+and installs the repository-owned Ptyxis palette.
 USAGE
 }
 
@@ -76,41 +74,24 @@ report_path() {
         "$label" "$path" "$required" "$state" >>"$REPORT_FILE"
 
     if [[ "$required" == "yes" && "$state" == "missing" ]]; then
-        fail "Required restored path is missing: $path"
+        fail "Required copied home path is missing: $path"
     fi
 }
 
-restore_common_configuration() {
-    local destination=""
-    log "Restoring configuration shared by desktop Ubuntu and WSL."
-    if [[ -d "$TARGET_HOME/.local/bin" ]]; then
-        find "$TARGET_HOME/.local/bin" \
-            -maxdepth 1 \
-            -type f \
-            -exec chmod u+x {} +
-    fi
-}
-
-install_theme_assets() {
-    local source="$REPO_ROOT/configs/themes"
+ensure_legacy_theme_link() {
     local canonical="$TARGET_HOME/.local/share/themes"
     local legacy="$TARGET_HOME/.themes"
 
-    # [[ -d "$source" ]] || fail "Repository theme directory is missing: $source"
-    # backup_path "$canonical"
-    # copy_dir_contents "$source" "$canonical"
+    [[ -d "$canonical" ]] ||
+        fail "The copied home directory has no theme directory: $canonical"
 
-    # ~/.local/share/themes is the canonical copy. A compatibility symlink
-    # supports software that still looks only in ~/.themes without storing the
-    # large MacTahoe theme twice.
     if [[ ! -e "$legacy" && ! -L "$legacy" ]]; then
         ln -s -- ".local/share/themes" "$legacy"
         log "Created compatibility theme link: $legacy -> .local/share/themes"
     elif [[ -L "$legacy" ]]; then
         log "Existing legacy theme symlink was preserved: $legacy"
     else
-        warn "$legacy already exists as a real directory; it was preserved."
-        warn "The curated theme was installed canonically under $canonical."
+        warn "$legacy is a real directory and was preserved."
     fi
 }
 
@@ -120,10 +101,10 @@ install_ptyxis_palette() {
     local terminal_list_source="$REPO_ROOT/configs/ptyxis/ubuntu-xdg-terminals.list"
     local terminal_list_destination="$TARGET_HOME/.config/ubuntu-xdg-terminals.list"
 
-    if [[ ! -f "$source" ]]; then
+    [[ -f "$source" ]] || {
         warn "Ptyxis palette source is absent: $source"
         return 0
-    fi
+    }
 
     backup_path "$destination"
     copy_file "$source" "$destination" 0644
@@ -134,74 +115,11 @@ install_ptyxis_palette() {
     log "Installed the IB Glass Ptyxis palette."
 }
 
-restore_desktop_configuration() {
-    local source=""
-    local destination=""
-    local face_source=""
+make_user_helpers_executable() {
+    local local_bin="$TARGET_HOME/.local/bin"
 
-    log "Restoring Ubuntu GNOME desktop configuration files."
-
-    install_theme_assets
-
-    # for config_name in gtk-3.0 gtk-4.0; do
-    #     source="$REPO_ROOT/configs/$config_name"
-    #     destination="$TARGET_HOME/.config/$config_name"
-    #     backup_path "$destination"
-    #     copy_dir_contents "$source" "$destination"
-    # done
-
-    source="$REPO_ROOT/configs/autostart"
-    destination="$TARGET_HOME/.config/autostart"
-    backup_path "$destination"
-    copy_dir_contents "$source" "$destination"
-
-    # These entries belonged to the removed Arch/chroot first-login workflow.
-    # Removing only these known managed files prevents a broken post-login job
-    # while preserving every other repository and user autostart entry.
-    rm -f -- \
-        "$destination/arch-rice-postlogin.desktop" \
-        "$TARGET_HOME/.local/bin/arch-rice-postlogin-runner"
-
-    source="$REPO_ROOT/configs/nautilus-python"
-    destination="$TARGET_HOME/.local/share/nautilus-python/extensions"
-    find "$destination" -maxdepth 1 -type f -name '*.py' -exec chmod 0644 {} +
-
-    install_ptyxis_palette
-
-    if [[ -f "$REPO_ROOT/configs/.face" ]]; then
-        face_source="$REPO_ROOT/configs/.face"
-    elif [[ -f "$REPO_ROOT/assets/ib.png" ]]; then
-        face_source="$REPO_ROOT/assets/ib.png"
-    fi
-
-    if [[ -n "$face_source" ]]; then
-        backup_path "$TARGET_HOME/.face"
-        copy_file "$face_source" "$TARGET_HOME/.face" 0644
-
-        if [[ -e "$TARGET_HOME/.face.icon" ||
-            -L "$TARGET_HOME/.face.icon" ]]
-        then
-            backup_path "$TARGET_HOME/.face.icon"
-            rm -f -- "$TARGET_HOME/.face.icon"
-        fi
-        ln -s -- ".face" "$TARGET_HOME/.face.icon"
-    else
-        warn "No account face image exists in configs/.face or assets/ib.png."
-    fi
-
-    if command -v gtk-update-icon-cache >/dev/null 2>&1 &&
-        [[ -d "$TARGET_HOME/.local/share/icons" ]]
-    then
-        while IFS= read -r -d '' destination; do
-            gtk-update-icon-cache -q -f "$destination" >/dev/null 2>&1 || true
-        done < <(
-            find "$TARGET_HOME/.local/share/icons" \
-                -mindepth 1 \
-                -maxdepth 1 \
-                -type d \
-                -print0 2>/dev/null
-        )
-    fi
+    [[ -d "$local_bin" ]] || return 0
+    find "$local_bin" -maxdepth 1 -type f -exec chmod u+rx {} +
 }
 
 write_restore_report() {
@@ -211,6 +129,7 @@ write_restore_report() {
     REPORT_FILE="$report_dir/restored-config-$RUN_ID.tsv"
     printf 'asset\tpath\trequired\tstate\n' >"$REPORT_FILE"
 
+    report_path bashrc "$TARGET_HOME/.bashrc" yes
     report_path local-bin "$TARGET_HOME/.local/bin" yes
     report_path fastfetch "$TARGET_HOME/.config/fastfetch" yes
 
@@ -218,7 +137,7 @@ write_restore_report() {
         report_path themes "$TARGET_HOME/.local/share/themes" yes
         report_path gtk3 "$TARGET_HOME/.config/gtk-3.0" yes
         report_path gtk4 "$TARGET_HOME/.config/gtk-4.0" yes
-        report_path autostart "$TARGET_HOME/.config/autostart" no
+        report_path autostart "$TARGET_HOME/.config/autostart" yes
         report_path nautilus-python \
             "$TARGET_HOME/.local/share/nautilus-python/extensions" yes
         report_path ptyxis-palette \
@@ -227,7 +146,7 @@ write_restore_report() {
         report_path default-terminal \
             "$TARGET_HOME/.config/ubuntu-xdg-terminals.list" \
             yes
-        report_path account-face "$TARGET_HOME/.face" no
+        report_path account-face "$TARGET_HOME/.face" yes
     fi
 
     log "Configuration restore report: $REPORT_FILE"
@@ -236,15 +155,16 @@ write_restore_report() {
 main() {
     require_regular_user
     require_ubuntu
-    assert_repo_path "configs"
+    assert_repo_path "home-dir"
 
-    restore_common_configuration
+    make_user_helpers_executable
     if [[ "$INSTALL_MODE" == "desktop" ]]; then
-        restore_desktop_configuration
+        ensure_legacy_theme_link
+        install_ptyxis_palette
     fi
     write_restore_report
 
-    log "Configuration restore stage complete ($INSTALL_MODE mode)."
+    log "Configuration reconciliation stage complete ($INSTALL_MODE mode)."
 }
 
 if [[ "${RICE_SOURCE_ONLY:-0}" != "1" ]]; then

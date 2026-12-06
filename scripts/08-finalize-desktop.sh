@@ -12,38 +12,95 @@ STRICT_FINAL_VERIFY="${STRICT_FINAL_VERIFY:-1}"
 FINAL_FAILURES=0
 FINAL_WARNINGS=0
 REPORT_FILE=""
-
-declare -a REQUIRED_ENABLED_EXTENSIONS=(
-    "rice-dock@ib-hussain"
-    "rice-top-bar@ib-hussain"
-    "start-overlay-in-application-view@Hex_cz"
-    "launch-new-instance@gnome-shell-extensions.gcampax.github.com"
-    "places-menu@gnome-shell-extensions.gcampax.github.com"
-    "system-monitor@gnome-shell-extensions.gcampax.github.com"
-    "user-theme@gnome-shell-extensions.gcampax.github.com"
-    "ding@rastersoft.com"
-    "ubuntu-appindicators@ubuntu.com"
-)
-
-declare -a REQUIRED_DISABLED_EXTENSIONS=(
-    "arch-dock-icon@ib-hussain"
-    "hidetopbar@mathieu.bidon.ca"
-    "dash-to-dock@micxgx.gmail.com"
-    "ubuntu-dock@ubuntu.com"
-    "tiling-assistant@ubuntu.com"
-    "snapd-prompting@canonical.com"
-    "snapd-search-provider@canonical.com"
-)
+readonly EXTENSION_SOURCE="$REPO_ROOT/configs/extensions"
+readonly INSTALLED_EXTENSION_INVENTORY="$EXTENSION_SOURCE/installed.txt"
+readonly ENABLED_EXTENSION_INVENTORY="$EXTENSION_SOURCE/enabled.txt"
+declare -a REQUIRED_ENABLED_EXTENSIONS=()
+declare -a REQUIRED_DISABLED_EXTENSIONS=()
+declare -a REPOSITORY_EXTENSION_UUIDS=()
 
 DESKTOP_DIR=""
 APPLICATION_DIR="$TARGET_HOME/.local/share/applications"
 
-configure_release_specific_verification() {
-    if ubuntu_web_search_provider_expected; then
-        REQUIRED_ENABLED_EXTENSIONS+=("web-search-provider@ubuntu.com")
-    else
-        REQUIRED_DISABLED_EXTENSIONS+=("web-search-provider@ubuntu.com")
-    fi
+trim() {
+    local value="$1"
+    value="${value#"${value%%[![:space:]]*}"}"
+    value="${value%"${value##*[![:space:]]}"}"
+    printf '%s\n' "$value"
+}
+
+array_contains() {
+    local needle="$1"
+    shift
+    local candidate=""
+
+    for candidate in "$@"; do
+        [[ "$candidate" == "$needle" ]] && return 0
+    done
+    return 1
+}
+
+read_extension_inventory() {
+    local source_file="$1"
+    local destination_name="$2"
+    local -n destination="$destination_name"
+    local raw_line=""
+    local uuid=""
+    local -A seen=()
+
+    [[ -f "$source_file" ]] || fail "Extension inventory is missing: $source_file"
+    destination=()
+    while IFS= read -r raw_line || [[ -n "$raw_line" ]]; do
+        raw_line="${raw_line%%#*}"
+        uuid="$(trim "$raw_line")"
+        [[ -n "$uuid" ]] || continue
+        [[ "$uuid" =~ ^[^[:space:]@]+@[^[:space:]@]+$ ]] ||
+            fail "Invalid extension UUID in $source_file: $uuid"
+        [[ -z "${seen[$uuid]:-}" ]] ||
+            fail "Duplicate extension UUID in $source_file: $uuid"
+        seen["$uuid"]=1
+        destination+=("$uuid")
+    done <"$source_file"
+
+    ((${#destination[@]} > 0)) ||
+        fail "Extension inventory is empty: $source_file"
+}
+
+load_extension_inventory() {
+    local uuid=""
+    local metadata_file=""
+    local -a installed=()
+
+    read_extension_inventory "$INSTALLED_EXTENSION_INVENTORY" installed
+    read_extension_inventory "$ENABLED_EXTENSION_INVENTORY" REQUIRED_ENABLED_EXTENSIONS
+    REQUIRED_DISABLED_EXTENSIONS=()
+    for uuid in "${REQUIRED_ENABLED_EXTENSIONS[@]}"; do
+        array_contains "$uuid" "${installed[@]}" ||
+            fail "enabled.txt contains an extension absent from installed.txt: $uuid"
+    done
+    for uuid in "${installed[@]}"; do
+        if ! array_contains "$uuid" "${REQUIRED_ENABLED_EXTENSIONS[@]}"; then
+            REQUIRED_DISABLED_EXTENSIONS+=("$uuid")
+        fi
+    done
+
+    REPOSITORY_EXTENSION_UUIDS=()
+    while IFS= read -r -d '' metadata_file; do
+        uuid="$(basename -- "$(dirname -- "$metadata_file")")"
+        array_contains "$uuid" "${installed[@]}" ||
+            fail "Repository extension is absent from installed.txt: $uuid"
+        REPOSITORY_EXTENSION_UUIDS+=("$uuid")
+    done < <(
+        find "$EXTENSION_SOURCE" \
+            -mindepth 2 \
+            -maxdepth 2 \
+            -type f \
+            -name metadata.json \
+            -print0 | sort -z
+    )
+
+    ((${#REPOSITORY_EXTENSION_UUIDS[@]} > 0)) ||
+        fail "No repository extension source directories were found in $EXTENSION_SOURCE"
 }
 
 report_line() {
@@ -473,6 +530,20 @@ extension_enabled() {
             grep -Fq "'$uuid'"
 }
 
+enabled_extension_is_release_optional() {
+    local uuid="$1"
+
+    # The captured inventory is from Ubuntu 26.04 / GNOME 50. Ubuntu 25.04
+    # does not ship the newer Web Search Provider, so its absence is reported
+    # as a compatibility warning instead of invalidating that supported path.
+    case "${RICE_UBUNTU_VERSION:-}:$uuid" in
+        25.04:web-search-provider@ubuntu.com)
+            return 0
+            ;;
+    esac
+    return 1
+}
+
 verify_extension() {
     local uuid="$1"
     local desired="$2"
@@ -490,6 +561,10 @@ verify_extension() {
         ("$desired" == "disabled" && "$actual" == "not-installed") ]]
     then
         report_line extension "$uuid" "$desired" "$actual" PASS
+    elif [[ "$desired" == "enabled" && "$actual" == "not-installed" ]] &&
+        enabled_extension_is_release_optional "$uuid"
+    then
+        record_warning extension "$uuid" "$desired" "unavailable on Ubuntu $RICE_UBUNTU_VERSION"
     else
         record_failure extension "$uuid" "$desired" "$actual"
     fi
@@ -541,102 +616,27 @@ verify_extension_runtime() {
     esac
 }
 
-verify_rice_extension_assets() {
-    local dock_dir="$TARGET_HOME/.local/share/gnome-shell/extensions/rice-dock@ib-hussain"
-    local top_bar_dir="$TARGET_HOME/.local/share/gnome-shell/extensions/rice-top-bar@ib-hussain"
-    local stale_logo=""
-    local -a logo_files=()
+verify_repository_extension_assets() {
+    local uuid=""
+    local destination=""
 
-    if [[ -f "$dock_dir/media/logo.png" ]]; then
-        report_line \
-            extension-asset \
-            "Rice Dock logo" \
-            "$dock_dir/media/logo.png" \
-            present \
-            PASS
-    else
-        record_failure \
-            extension-asset \
-            "Rice Dock logo" \
-            "$dock_dir/media/logo.png" \
-            missing
-    fi
-
-    if [[ -d "$dock_dir/media" ]]; then
-        mapfile -t logo_files < <(
-            find "$dock_dir/media" \
-                -maxdepth 1 \
-                -type f \
-                -name 'logo.*' \
-                -printf '%f\n' 2>/dev/null |
-                sort
-        )
-    fi
-    if [[ "${#logo_files[@]}" -eq 1 &&
-        "${logo_files[0]}" == "logo.png" ]]
-    then
-        report_line \
-            extension-asset \
-            "single-source Show Applications logo" \
-            "logo.png only" \
-            "logo.png only" \
-            PASS
-    else
-        record_failure \
-            extension-asset \
-            "single-source Show Applications logo" \
-            "logo.png only" \
-            "${logo_files[*]:-none}"
-    fi
-
-    stale_logo="$(
-        find "$dock_dir" -type f -name 'arch-logo.*' -print -quit 2>/dev/null ||
-            true
-    )"
-    if [[ -z "$stale_logo" ]]; then
-        report_line \
-            extension-asset \
-            "retired duplicate Arch logo" \
-            absent \
-            absent \
-            PASS
-    else
-        record_failure \
-            extension-asset \
-            "retired duplicate Arch logo" \
-            absent \
-            "$stale_logo"
-    fi
-
-    if [[ -s "$dock_dir/stylesheet.css" ]]; then
-        report_line \
-            extension-asset \
-            "Rice Dock compiled stylesheet" \
-            present \
-            present \
-            PASS
-    else
-        record_failure \
-            extension-asset \
-            "Rice Dock compiled stylesheet" \
-            present \
-            missing
-    fi
-
-    if [[ -f "$top_bar_dir/transparentPanel.js" ]]; then
-        report_line \
-            extension-asset \
-            "Rice Top Bar transparency controller" \
-            present \
-            present \
-            PASS
-    else
-        record_failure \
-            extension-asset \
-            "Rice Top Bar transparency controller" \
-            present \
-            missing
-    fi
+    for uuid in "${REPOSITORY_EXTENSION_UUIDS[@]}"; do
+        destination="$TARGET_HOME/.local/share/gnome-shell/extensions/$uuid"
+        if [[ -f "$destination/metadata.json" ]]; then
+            report_line \
+                extension-asset \
+                "$uuid metadata" \
+                present \
+                present \
+                PASS
+        else
+            record_failure \
+                extension-asset \
+                "$uuid metadata" \
+                present \
+                missing
+        fi
+    done
 }
 
 verify_gsettings() {
@@ -834,9 +834,12 @@ write_final_report() {
     for uuid in "${REQUIRED_DISABLED_EXTENSIONS[@]}"; do
         verify_extension "$uuid" disabled
     done
-    verify_extension_runtime "rice-dock@ib-hussain"
-    verify_extension_runtime "rice-top-bar@ib-hussain"
-    verify_rice_extension_assets
+    for uuid in "${REPOSITORY_EXTENSION_UUIDS[@]}"; do
+        if array_contains "$uuid" "${REQUIRED_ENABLED_EXTENSIONS[@]}"; then
+            verify_extension_runtime "$uuid"
+        fi
+    done
+    verify_repository_extension_assets
 
     verify_gsettings \
         org.gnome.desktop.interface gtk-theme "'MacTahoe-Dark-blue'"
@@ -846,15 +849,6 @@ write_final_report() {
         org.gnome.desktop.interface color-scheme "'prefer-dark'"
     verify_gsettings \
         org.gnome.shell.extensions.user-theme name "'MacTahoe-Dark-blue'"
-    verify_gsettings \
-        org.gnome.shell.extensions.dash-to-dock dock-position "'BOTTOM'"
-    verify_gsettings \
-        org.gnome.shell.extensions.dash-to-dock dash-max-icon-size "48"
-    verify_gsettings \
-        org.gnome.shell.extensions.dash-to-dock dock-fixed "false"
-    verify_gsettings \
-        org.gnome.shell.extensions.dash-to-dock always-center-icons "true"
-
     verify_relocatable_gsettings \
         org.gnome.settings-daemon.plugins.media-keys.custom-keybinding \
         /org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/files/ \
@@ -899,7 +893,9 @@ write_final_report() {
 main() {
     require_gnome_session
     require_ubuntu
-    configure_release_specific_verification
+    assert_repo_path "configs/extensions/installed.txt"
+    assert_repo_path "configs/extensions/enabled.txt"
+    load_extension_inventory
 
     DESKTOP_DIR="$(xdg-user-dir DESKTOP 2>/dev/null || true)"
     DESKTOP_DIR="${DESKTOP_DIR:-$TARGET_HOME/Desktop}"

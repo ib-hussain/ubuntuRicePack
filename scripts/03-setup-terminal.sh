@@ -18,7 +18,7 @@ REPORT_FILE=""
 NERD_FONT_FAILURES=0
 
 install_shell_configuration() {
-    local source_bashrc="$REPO_ROOT/configs/.bashrc"
+    local source_bashrc="$REPO_ROOT/home-dir/.bashrc"
 
     [[ -f "$source_bashrc" ]] ||
         fail "Curated Bash configuration is missing: $source_bashrc"
@@ -33,11 +33,11 @@ install_shell_configuration() {
     # aliases, PATH changes, pyenv initialization, and Fastfetch startup.
     copy_file "$source_bashrc" "$TARGET_HOME/.bashrc" 0644
     copy_file \
-        "$REPO_ROOT/configs/.bash_profile" \
+        "$REPO_ROOT/home-dir/.bash_profile" \
         "$TARGET_HOME/.bash_profile" \
         0644
     copy_file \
-        "$REPO_ROOT/configs/.bash_logout" \
+        "$REPO_ROOT/home-dir/.bash_logout" \
         "$TARGET_HOME/.bash_logout" \
         0644
 
@@ -55,14 +55,14 @@ install_shell_configuration() {
 install_fastfetch_and_helpers() {
     local local_bin="$TARGET_HOME/.local/bin"
     local fastfetch_config="$TARGET_HOME/.config/fastfetch"
-    local ff_blue_source="$REPO_ROOT/configs/local-bin/ff-blue"
+    local ff_blue_source="$REPO_ROOT/home-dir/.local/bin/ff-blue"
     local temporary=""
     local target_command=""
 
     backup_path "$fastfetch_config"
     mkdir -p -- "$fastfetch_config" "$local_bin"
     copy_dir_contents \
-        "$REPO_ROOT/configs/fastfetch" \
+        "$REPO_ROOT/home-dir/.config/fastfetch" \
         "$fastfetch_config"
 
     if [[ -f "$ff_blue_source" ]]; then
@@ -76,7 +76,7 @@ set -Eeuo pipefail
 exec fastfetch "$@"
 EOF_FF_BLUE
         install -m 0755 "$temporary" "$local_bin/ff-blue"
-        warn "configs/local-bin/ff-blue was absent; installed a minimal Fastfetch wrapper."
+        warn "Captured ff-blue wrapper was absent; installed a minimal Fastfetch wrapper."
     fi
 
     # Ubuntu retains historical binary names for these two Debian packages.

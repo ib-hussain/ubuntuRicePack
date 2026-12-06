@@ -43,9 +43,9 @@ is_wsl_mode() {
 }
 
 if is_wsl_mode; then
-    DEFAULT_PACKAGE_FILE="$REPO_ROOT/packages/wsl-packages.txt"
+    DEFAULT_PACKAGE_FILE="$REPO_ROOT/configs/packages/wsl-packages.txt"
 else
-    DEFAULT_PACKAGE_FILE="$REPO_ROOT/packages/ubuntu-packages.txt"
+    DEFAULT_PACKAGE_FILE="$REPO_ROOT/configs/packages/ubuntu-packages.txt"
 fi
 PACKAGE_FILE="${RICE_PACKAGE_FILE:-$DEFAULT_PACKAGE_FILE}"
 PACKAGE_REPORT="$STATE_DIR/reports/packages-$RUN_ID.tsv"
@@ -821,7 +821,7 @@ verify_external_installations() {
 main() {
     require_regular_user
     require_ubuntu
-    assert_repo_path "packages"
+    assert_repo_path "configs/packages"
     sudo_validate
 
     log "Starting Ubuntu package and external software installation."

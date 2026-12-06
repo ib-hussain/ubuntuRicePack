@@ -85,7 +85,7 @@ install_account_picture() {
     local accounts_record="/var/lib/AccountsService/users/$USER"
 
     for candidate in \
-        "$REPO_ROOT/configs/.face" \
+        "$REPO_ROOT/home-dir/.face" \
         "$REPO_ROOT/assets/ib.png"
     do
         if [[ -f "$candidate" ]]; then
@@ -295,7 +295,7 @@ write_asset_report() {
     {
         printf 'asset\tsource\tdestination\tstatus\n'
         printf 'account-picture\t%s\t%s\t%s\n' \
-            "$REPO_ROOT/configs/.face or assets/ib.png" \
+            "$REPO_ROOT/home-dir/.face or assets/ib.png" \
             "$HOME/.face" \
             "$account_state"
         printf 'grub-artwork\t%s\t%s\t%s\n' \

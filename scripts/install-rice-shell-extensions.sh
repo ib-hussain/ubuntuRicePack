@@ -1,9 +1,6 @@
 #!/usr/bin/env bash
-# Install only the two cross-distribution Rice Shell extensions.
-#
-# This entry point intentionally has no apt or pacman dependency. It is usable
-# from this repository on either Ubuntu or Arch after GNOME Shell, rsync,
-# Python, and glib-compile-schemas are installed.
+# Install the repository-owned GNOME extensions on Ubuntu or Arch. Desired
+# enable/disable state comes from configs/extensions/{installed,enabled}.txt.
 
 set -Eeuo pipefail
 IFS=$'\n\t'
@@ -12,6 +9,8 @@ umask 022
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd -- "$SCRIPT_DIR/.." && pwd)"
 SOURCE_ROOT="$REPO_ROOT/configs/extensions"
+INSTALLED_INVENTORY="$SOURCE_ROOT/installed.txt"
+ENABLED_INVENTORY="$SOURCE_ROOT/enabled.txt"
 DEST_ROOT="${XDG_DATA_HOME:-$HOME/.local/share}/gnome-shell/extensions"
 STATE_ROOT="${XDG_STATE_HOME:-$HOME/.local/state}/rice-shell-extensions"
 RUN_ID="$(date +%Y%m%d-%H%M%S)-$$"
@@ -20,32 +19,27 @@ REPORT_ROOT="$STATE_ROOT/reports"
 LOG_FILE="$STATE_ROOT/install-$RUN_ID.log"
 REQUESTED_GNOME_MAJOR="${RICE_GNOME_MAJOR:-}"
 STATE_ONLY=0
-ENABLE_EXTENSIONS=1
+INSTALL_ONLY=0
 FAILURES=0
 
-readonly JOURNAL_TAG="rice-shell-installer"
-readonly -a RICE_UUIDS=(
-    "rice-dock@ib-hussain"
-    "rice-top-bar@ib-hussain"
-)
-readonly -a CONFLICT_UUIDS=(
-    "arch-dock-icon@ib-hussain"
-    "dash-to-dock@micxgx.gmail.com"
-    "hidetopbar@mathieu.bidon.ca"
-    "ubuntu-dock@ubuntu.com"
-)
+declare -a INSTALLED_UUIDS=()
+declare -a ENABLED_UUIDS=()
+declare -a DISABLED_UUIDS=()
+declare -a CUSTOM_UUIDS=()
 
 usage() {
     cat <<'USAGE'
 Usage: install-rice-shell-extensions.sh [options]
 
 Options:
-  --state-only    Do not copy extension source; only reapply states/reports
-  --install-only  Copy and compile the extensions without changing states
-  --help          Show this help
+  --state-only    Do not copy repository extension source; reapply states.
+  --install-only  Copy and compile repository extensions without state changes.
+  --help          Show this help.
 
-Run this as the logged-in GNOME user, never with sudo. Compatibility is read
-from each extension's metadata; the bundled extensions support GNOME 48 and 50.
+This cross-distribution entry point installs every extension source directory
+present in configs/extensions. It follows the captured inventory for extensions
+that are available locally; the full Ubuntu installer also installs Ubuntu's
+system extension packages.
 USAGE
 }
 
@@ -56,7 +50,7 @@ while [[ $# -gt 0 ]]; do
             shift
             ;;
         --install-only)
-            ENABLE_EXTENSIONS=0
+            INSTALL_ONLY=1
             shift
             ;;
         --help | -h)
@@ -72,52 +66,73 @@ done
 
 mkdir -p -- "$STATE_ROOT" "$BACKUP_ROOT" "$REPORT_ROOT"
 
-journal_note() {
-    command -v logger >/dev/null 2>&1 || return 0
-    logger --tag "$JOURNAL_TAG" -- "$*" || true
-}
-
 log() {
-    local message="$*"
-    printf '%s [INFO] %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$message" |
+    printf '%s [INFO] %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$*" |
         tee -a "$LOG_FILE"
-    journal_note "INFO: $message"
 }
 
 warn() {
-    local message="$*"
-    printf '%s [WARN] %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$message" |
+    printf '%s [WARN] %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$*" |
         tee -a "$LOG_FILE" >&2
-    journal_note "WARN: $message"
 }
 
 fail() {
-    local message="$*"
-    printf '%s [ERROR] %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$message" |
+    printf '%s [ERROR] %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$*" |
         tee -a "$LOG_FILE" >&2
-    journal_note "ERROR: $message"
     exit 1
 }
-
-on_error() {
-    local status="$1"
-    local line="$2"
-    local command="$3"
-    journal_note "ERROR: status=$status line=$line command=$command"
-    return "$status"
-}
-trap 'on_error "$?" "$LINENO" "$BASH_COMMAND"' ERR
 
 require_command() {
     command -v "$1" >/dev/null 2>&1 ||
         fail "Required command is missing: $1"
 }
 
+trim() {
+    local value="$1"
+    value="${value#"${value%%[![:space:]]*}"}"
+    value="${value%"${value##*[![:space:]]}"}"
+    printf '%s\n' "$value"
+}
+
+array_contains() {
+    local needle="$1"
+    shift
+    local candidate=""
+
+    for candidate in "$@"; do
+        [[ "$candidate" == "$needle" ]] && return 0
+    done
+    return 1
+}
+
+read_uuid_inventory() {
+    local source_file="$1"
+    local destination_name="$2"
+    local -n destination="$destination_name"
+    local raw_line=""
+    local uuid=""
+    local -A seen=()
+
+    [[ -f "$source_file" ]] || fail "Missing extension inventory: $source_file"
+    destination=()
+    while IFS= read -r raw_line || [[ -n "$raw_line" ]]; do
+        raw_line="${raw_line%%#*}"
+        uuid="$(trim "$raw_line")"
+        [[ -n "$uuid" ]] || continue
+        [[ "$uuid" =~ ^[^[:space:]@]+@[^[:space:]@]+$ ]] ||
+            fail "Invalid extension UUID in $source_file: $uuid"
+        [[ -z "${seen[$uuid]:-}" ]] ||
+            fail "Duplicate extension UUID in $source_file: $uuid"
+        seen["$uuid"]=1
+        destination+=("$uuid")
+    done <"$source_file"
+    ((${#destination[@]} > 0)) || fail "Extension inventory is empty: $source_file"
+}
+
 detect_gnome_major() {
     local output=""
     output="$(gnome-shell --version 2>/dev/null)" ||
         fail "Could not read the GNOME Shell version."
-
     if [[ "$output" =~ ([0-9]+)(\.[0-9]+)+ ]]; then
         printf '%s\n' "${BASH_REMATCH[1]}"
     else
@@ -125,12 +140,34 @@ detect_gnome_major() {
     fi
 }
 
+discover_custom_extensions() {
+    local metadata_file=""
+    local uuid=""
+    local -a metadata_files=()
+
+    mapfile -d '' -t metadata_files < <(
+        find "$SOURCE_ROOT" \
+            -mindepth 2 \
+            -maxdepth 2 \
+            -type f \
+            -name metadata.json \
+            -print0 | sort -z
+    )
+    for metadata_file in "${metadata_files[@]}"; do
+        uuid="$(basename -- "$(dirname -- "$metadata_file")")"
+        array_contains "$uuid" "${INSTALLED_UUIDS[@]}" ||
+            fail "Repository extension is absent from installed.txt: $uuid"
+        CUSTOM_UUIDS+=("$uuid")
+    done
+    ((${#CUSTOM_UUIDS[@]} > 0)) ||
+        fail "No repository extension source directories were found."
+}
+
 validate_source() {
     local uuid="$1"
     local shell_major="$2"
-    local metadata="$SOURCE_ROOT/$uuid/metadata.json"
 
-    python3 - "$metadata" "$uuid" "$shell_major" <<'PY'
+    python3 - "$SOURCE_ROOT/$uuid/metadata.json" "$uuid" "$shell_major" <<'PY'
 import json
 from pathlib import Path
 import sys
@@ -138,16 +175,10 @@ import sys
 path = Path(sys.argv[1])
 uuid = sys.argv[2]
 major = sys.argv[3]
-
-try:
-    metadata = json.loads(path.read_text(encoding="utf-8"))
-except (OSError, json.JSONDecodeError) as error:
-    raise SystemExit(f"{path}: {error}")
-
+metadata = json.loads(path.read_text(encoding="utf-8"))
 if metadata.get("uuid") != uuid:
-    raise SystemExit(f"{path}: expected UUID {uuid!r}")
-versions = {str(value) for value in metadata.get("shell-version", [])}
-if major not in versions:
+    raise SystemExit(f"{path}: UUID mismatch")
+if major not in {str(value) for value in metadata.get("shell-version", [])}:
     raise SystemExit(f"{uuid}: GNOME Shell {major} is not declared")
 PY
 }
@@ -158,43 +189,33 @@ install_extension() {
     local source="$SOURCE_ROOT/$uuid"
     local destination="$DEST_ROOT/$uuid"
 
-    [[ -d "$source" ]] || fail "Extension source is missing: $source"
     validate_source "$uuid" "$shell_major" ||
-        fail "Extension source validation failed for $uuid."
-
+        fail "Extension source validation failed: $uuid"
     if [[ -e "$destination" || -L "$destination" ]]; then
-        mkdir -p -- "$BACKUP_ROOT"
         cp -a -- "$destination" "$BACKUP_ROOT/$uuid"
-        log "Backed up the previous $uuid installation."
+        log "Backed up $uuid."
     fi
-
     mkdir -p -- "$destination"
     rsync -a --delete -- "$source/" "$destination/"
-
     if [[ -d "$destination/schemas" ]]; then
-        find "$destination/schemas" \
-            -maxdepth 1 \
-            -type f \
-            -name gschemas.compiled \
-            -delete
+        rm -f -- "$destination/schemas/gschemas.compiled"
         glib-compile-schemas --strict "$destination/schemas" ||
-            fail "Schema compilation failed for $uuid."
+            fail "Schema compilation failed: $uuid"
     fi
-
-    printf '%s\n' \
-        "Installed by install-rice-shell-extensions.sh at $(date --iso-8601=seconds)" \
-        >"$destination/.rice-shell-source"
-    log "Installed and validated $uuid."
+    log "Installed repository extension: $uuid"
 }
 
 extension_present() {
     local uuid="$1"
-    [[ -f "$DEST_ROOT/$uuid/metadata.json" ]] ||
-        [[ -f "/usr/share/gnome-shell/extensions/$uuid/metadata.json" ]] ||
-        gnome-extensions list 2>/dev/null | grep -Fx "$uuid" >/dev/null
+    local installed=""
+
+    [[ -f "$DEST_ROOT/$uuid/metadata.json" ]] && return 0
+    [[ -f "/usr/share/gnome-shell/extensions/$uuid/metadata.json" ]] && return 0
+    installed="$(gnome-extensions list 2>/dev/null || true)"
+    grep -Fqx -- "$uuid" <<<"$installed"
 }
 
-set_state_fallback() {
+persist_state() {
     local uuid="$1"
     local desired="$2"
 
@@ -206,91 +227,71 @@ import sys
 uuid, desired = sys.argv[1:]
 schema = "org.gnome.shell"
 
-
-def read_array(key):
-    output = subprocess.run(
-        ["gsettings", "get", schema, key],
-        check=True,
-        text=True,
+def read(key):
+    value = subprocess.run(
+        ["gsettings", "get", schema, key], check=True, text=True,
         stdout=subprocess.PIPE,
     ).stdout.strip()
-    if output.startswith("@as "):
-        output = output[4:]
-    value = ast.literal_eval(output)
-    return list(value) if isinstance(value, list) else []
+    if value.startswith("@as "):
+        value = value[4:]
+    parsed = ast.literal_eval(value)
+    return list(parsed) if isinstance(parsed, list) else []
 
-
-def write_array(key, value):
-    rendered = "[" + ", ".join(repr(item) for item in value) + "]"
+def write(key, values):
+    rendered = "[" + ", ".join(repr(value) for value in values) + "]"
     subprocess.run(["gsettings", "set", schema, key, rendered], check=True)
 
-
-enabled = read_array("enabled-extensions")
-disabled = read_array("disabled-extensions")
+enabled = read("enabled-extensions")
+disabled = read("disabled-extensions")
 if desired == "enable":
     if uuid not in enabled:
         enabled.append(uuid)
-    disabled = [item for item in disabled if item != uuid]
+    disabled = [value for value in disabled if value != uuid]
 else:
-    enabled = [item for item in enabled if item != uuid]
+    enabled = [value for value in enabled if value != uuid]
     if uuid not in disabled:
         disabled.append(uuid)
-
-write_array("enabled-extensions", enabled)
-write_array("disabled-extensions", disabled)
+write("enabled-extensions", enabled)
+write("disabled-extensions", disabled)
 PY
 }
 
-set_extension_state() {
-    local uuid="$1"
-    local desired="$2"
+apply_available_states() {
+    local uuid=""
+    local desired=""
 
-    if ! extension_present "$uuid"; then
-        if [[ "$desired" == "enable" ]]; then
-            warn "Cannot enable missing extension: $uuid"
-            FAILURES=$((FAILURES + 1))
+    for uuid in "${INSTALLED_UUIDS[@]}"; do
+        desired="disable"
+        array_contains "$uuid" "${ENABLED_UUIDS[@]}" && desired="enable"
+        if ! extension_present "$uuid"; then
+            if [[ "$desired" == "enable" ]]; then
+                warn "Enabled-inventory extension is unavailable here: $uuid"
+            fi
+            continue
         fi
-        return 0
-    fi
-
-    if gnome-extensions "$desired" "$uuid" >/dev/null 2>&1; then
-        log "Configured $uuid: $desired"
-    elif set_state_fallback "$uuid" "$desired"; then
-        log "Persisted $uuid state for the next login: $desired"
-    else
-        warn "Could not persist $desired state for $uuid."
-        FAILURES=$((FAILURES + 1))
-    fi
+        if ! gnome-extensions "$desired" "$uuid" >/dev/null 2>&1; then
+            persist_state "$uuid" "$desired" || {
+                warn "Could not persist $desired for $uuid"
+                FAILURES=$((FAILURES + 1))
+            }
+        fi
+    done
 }
 
 write_report() {
-    local report="$REPORT_ROOT/extensions-$RUN_ID.txt"
+    local report="$REPORT_ROOT/extensions-$RUN_ID.tsv"
     local uuid=""
+    local desired=""
+    local present="no"
 
-    {
-        printf 'GNOME Shell: '
-        gnome-shell --version 2>&1 || true
-        printf 'Distribution: '
-        (
-            # shellcheck disable=SC1091
-            source /etc/os-release
-            printf '%s %s\n' "${ID:-unknown}" "${VERSION_ID:-unknown}"
-        )
-        printf 'Enabled extensions:\n'
-        gnome-extensions list --enabled 2>&1 || true
-        printf '\nConfigured extension details:\n'
-        for uuid in "${RICE_UUIDS[@]}" "${CONFLICT_UUIDS[@]}"; do
-            printf '\n===== %s =====\n' "$uuid"
-            gnome-extensions info "$uuid" 2>&1 || true
-        done
-        printf '\nPersisted enabled-extensions:\n'
-        gsettings get org.gnome.shell enabled-extensions 2>&1 || true
-        printf '\nPersisted disabled-extensions:\n'
-        gsettings get org.gnome.shell disabled-extensions 2>&1 || true
-    } >"$report"
-
+    printf 'uuid\tdesired\tpresent\n' >"$report"
+    for uuid in "${INSTALLED_UUIDS[@]}"; do
+        desired="disabled"
+        array_contains "$uuid" "${ENABLED_UUIDS[@]}" && desired="enabled"
+        extension_present "$uuid" && present="yes" || present="no"
+        printf '%s\t%s\t%s\n' "$uuid" "$desired" "$present" >>"$report"
+    done
     log "Extension report: $report"
-    log "Installer log: $LOG_FILE"
 }
 
 main() {
@@ -309,6 +310,9 @@ main() {
     require_command python3
     require_command rsync
 
+    read_uuid_inventory "$INSTALLED_INVENTORY" INSTALLED_UUIDS
+    read_uuid_inventory "$ENABLED_INVENTORY" ENABLED_UUIDS
+    discover_custom_extensions
     shell_major="$(detect_gnome_major)"
     if [[ -n "$REQUESTED_GNOME_MAJOR" &&
         "$shell_major" != "$REQUESTED_GNOME_MAJOR" ]]
@@ -316,32 +320,24 @@ main() {
         fail "RICE_GNOME_MAJOR requests GNOME $REQUESTED_GNOME_MAJOR; found $shell_major."
     fi
 
-    log "Starting cross-distribution Rice Shell installation for GNOME $shell_major."
     if [[ "$STATE_ONLY" == "0" ]]; then
         mkdir -p -- "$DEST_ROOT"
-        for uuid in "${RICE_UUIDS[@]}"; do
+        for uuid in "${CUSTOM_UUIDS[@]}"; do
             install_extension "$uuid" "$shell_major"
         done
     else
         log "State-only mode: source copying was skipped."
     fi
 
-    if [[ "$ENABLE_EXTENSIONS" == "1" ]]; then
-        for uuid in "${CONFLICT_UUIDS[@]}"; do
-            set_extension_state "$uuid" disable
-        done
-        for uuid in "${RICE_UUIDS[@]}"; do
-            set_extension_state "$uuid" enable
-        done
+    if [[ "$INSTALL_ONLY" == "0" ]]; then
+        apply_available_states
     else
         log "Install-only mode: extension states were left unchanged."
     fi
 
     write_report
-    ((FAILURES == 0)) ||
-        fail "Rice Shell installation completed with $FAILURES error(s)."
-
-    log "Rice Shell is installed. Log out and back in to load fresh code."
+    ((FAILURES == 0)) || fail "Extension setup completed with $FAILURES error(s)."
+    log "Repository extensions are installed. Log out and back in to load fresh code."
 }
 
 main "$@"

@@ -116,6 +116,35 @@ sl
 cmatrix
 
 # ---------------------------------------------------------------------------
+# Additional manually installed tools that remain meaningful inside WSL. This
+# intentionally excludes GNOME, firmware, bootloader, radio/Bluetooth, and
+# physical-display packages from the desktop-only inventory.
+adb
+fastboot
+gdb
+dash
+diffutils
+findutils
+gettext
+grep
+gzip
+hostname
+language-pack-en
+language-pack-en-base
+locales
+mesa-utils
+mysql-server
+ncurses-base
+ncurses-bin
+net-tools
+postgresql
+procps
+pulseaudio-utils
+software-properties-common
+speedtest-cli
+util-linux
+
+# ---------------------------------------------------------------------------
 # Deliberately not installable from this APT-only list
 #
 # ollama

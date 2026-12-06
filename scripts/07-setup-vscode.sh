@@ -36,13 +36,14 @@ source "$SCRIPT_DIR/00-common.sh"
 
 VSCODE_SOURCE="$REPO_ROOT/configs/vscode"
 VSCODE_USER_SOURCE="$VSCODE_SOURCE/User"
-VSCODE_EXTENSION_LIST="$VSCODE_SOURCE/extensions.txt"
+VSCODE_EXTENSION_LIST="$VSCODE_SOURCE/vscode-extensions.txt"
 VSCODE_CONFIG_ROOT="$(
     realpath -m -- "${XDG_CONFIG_HOME:-$TARGET_HOME/.config}/Code"
 )"
 VSCODE_USER_DEST="$VSCODE_CONFIG_ROOT/User"
 VSCODE_EXTENSIONS_DEST="$TARGET_HOME/.vscode/extensions"
 NAUTILUS_DEST="$TARGET_HOME/.local/share/nautilus-python/extensions"
+NAUTILUS_SOURCE="$REPO_ROOT/home-dir/.local/share/nautilus-python/extensions"
 REPORT_DIR="$STATE_DIR/reports"
 REPORT_FILE="$REPORT_DIR/vscode-$RUN_ID.tsv"
 EXTENSION_REPORT="$REPORT_DIR/vscode-$RUN_ID-extensions.txt"
@@ -169,17 +170,17 @@ printf 'code-launcher\t%s\tpackage-owned\n' \
 repair_vscode_profile_once
 repair_vscode_extension_ownership
 
-if [[ -d "$REPO_ROOT/configs/nautilus-python" ]]; then
+if [[ -d "$NAUTILUS_SOURCE" ]]; then
     backup_path "$NAUTILUS_DEST"
     mkdir -p "$NAUTILUS_DEST"
     rsync -a --delete \
-        "$REPO_ROOT/configs/nautilus-python/" \
+        "$NAUTILUS_SOURCE/" \
         "$NAUTILUS_DEST/"
     printf 'nautilus-python\t%s\trestored\n' \
         "$NAUTILUS_DEST" >>"$REPORT_FILE"
 else
     printf 'nautilus-python\t%s\tsource missing\n' \
-        "$REPO_ROOT/configs/nautilus-python" >>"$REPORT_FILE"
+        "$NAUTILUS_SOURCE" >>"$REPORT_FILE"
 fi
 
 if [[ -d "$VSCODE_USER_SOURCE" ]]; then

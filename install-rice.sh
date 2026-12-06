@@ -270,6 +270,10 @@ run_step() {
     bash "$script_path" "$@"
 }
 
+# The captured home directory is the first managed payload. All later stages
+# may rely on the copied shell, theme, launcher, and user-configuration files.
+run_step 00-restore-home-directory.sh
+
 configure_passwordless_sudo
 prepare_ubuntu_package_sources
 configure_locale_timezone
@@ -294,8 +298,8 @@ git config --global core.editor nano
 git config --global push.default simple
 
 if [[ "$MODE" == "desktop" ]]; then
+    run_step 05-load-dconf-settings.sh
     run_step 04-setup-extensions.sh
-    run_step 05-apply-gnome-settings.sh
     run_step 06-setup-assets-grub-wallpapers.sh
     run_step 07-setup-vscode.sh
     run_step 08-finalize-desktop.sh

@@ -369,14 +369,16 @@ apt_purge() {
     apt_get purge -y "$@"
 }
 
-# apt_package_available() {
-#     local package_name="$1"
-#     apt-cache show --no-all-versions "$package_name" 2>/dev/null |
-#         grep -q '^Package:'
-# }
 apt_package_available() {
     local package_name="$1"
-    apt-cache show --no-all-versions "$package_name" >/dev/null 2>&1
+    local metadata=""
+
+    # `apt-cache show` exits successfully even when it prints no package
+    # stanza. Check its output rather than its exit status, otherwise an
+    # unavailable release-specific package is passed to the batch install and
+    # causes the entire APT transaction to fail.
+    metadata="$(apt-cache show --no-all-versions "$package_name" 2>/dev/null || true)"
+    [[ "$metadata" == "Package:"* || "$metadata" == *$'\nPackage:'* ]]
 }
 apt_package_exists() {
     apt_package_available "$1"
