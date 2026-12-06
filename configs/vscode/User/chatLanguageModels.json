@@ -29,6 +29,17 @@
     ]
   },
   {
+    "name": "NVIDIA ",
+    "vendor": "customendpoint",
+    "apiKey": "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",
+    "apiType": "messages",
+    "baseURL": "https://integrate.api.nvidia.com/v1",
+    "models": [
+      //(add model names here)
+      {      }
+    ]
+  },
+  {
     "name": "Copilot",
     "vendor": "agent-host-copilotcli",
     "settings": {
