@@ -98,11 +98,9 @@ install_theme_assets() {
     local canonical="$TARGET_HOME/.local/share/themes"
     local legacy="$TARGET_HOME/.themes"
 
-    [[ -d "$source" ]] ||
-        fail "Repository theme directory is missing: $source"
-
-    backup_path "$canonical"
-    copy_dir_contents "$source" "$canonical"
+    # [[ -d "$source" ]] || fail "Repository theme directory is missing: $source"
+    # backup_path "$canonical"
+    # copy_dir_contents "$source" "$canonical"
 
     # ~/.local/share/themes is the canonical copy. A compatibility symlink
     # supports software that still looks only in ~/.themes without storing the
