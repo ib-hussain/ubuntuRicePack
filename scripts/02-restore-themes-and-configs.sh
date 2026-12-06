@@ -164,8 +164,6 @@ restore_desktop_configuration() {
 
     source="$REPO_ROOT/configs/nautilus-python"
     destination="$TARGET_HOME/.local/share/nautilus-python/extensions"
-    backup_path "$destination"
-    copy_dir_contents "$source" "$destination"
     find "$destination" -maxdepth 1 -type f -name '*.py' -exec chmod 0644 {} +
 
     install_ptyxis_palette
