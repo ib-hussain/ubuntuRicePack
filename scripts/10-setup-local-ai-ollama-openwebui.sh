@@ -222,7 +222,7 @@ create_openwebui_launcher() {
     fi
 
     update-desktop-database "$application_dir" >/dev/null 2>&1 || true
-    gtk-update-icon-cache -f -t "$HOME/.local/share/icons/hicolor" \
+    gtk-update-icon-cache -f -t "$HOME/.local/share/icons/apps" \
         >/dev/null 2>&1 || true
 }
 
