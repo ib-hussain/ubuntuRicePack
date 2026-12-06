@@ -1,0 +1,12 @@
+]633;E;echo "=== Power Profile System ===";c6f8467c-9e21-42c3-98d9-281c67138f2f]633;C=== Power Profile System ===
+CPU Governor: powersave
+Energy Performance Preference: performance
+Swappiness: 60
+Idle States Disabled: 0 0 0 0 0 0 0 0 0 
+
+=== Last Power Mode Change ===
+2026-08-29 23:59:53 [INFO] Idle states set
+2026-08-29 23:59:53 [INFO] Setting swappiness to 0
+2026-08-29 23:59:53 [INFO] Swappiness set
+2026-08-29 23:59:53 [INFO] Maximum Performance mode applied. Fans may spin up.
+2026-08-29 23:59:53 [INFO] Power mode switch completed successfully.

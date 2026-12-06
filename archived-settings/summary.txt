@@ -1,0 +1,43 @@
+]633;E;echo "Export date: $(date)";c6f8467c-9e21-42c3-98d9-281c67138f2f]633;CExport date: Fri Sep  4 04:55:17 AM PKT 2026
+Hostname: ibLaptop
+
+--- Appearance ---
+GTK theme: ''MacTahoe-Dark-blue''
+Icon theme: ''Papirus-Dark''
+Cursor theme: ''Adwaita''
+Font: ''Adwaita Sans 11''
+Monospace font: ''Adwaita Mono 11''
+Wallpaper URI: ''file:///home/ibrahim/.local/share/backgrounds/rice/wallpapers/IMG_5159%20%282%29.PNG''
+Dark mode: ''prefer-dark''
+
+--- Power ---
+Sleep timeout AC: 900
+Sleep timeout battery: 900
+
+--- Extensions (enabled) ---
+ding@rastersoft.com
+launch-new-instance@gnome-shell-extensions.gcampax.github.com
+places-menu@gnome-shell-extensions.gcampax.github.com
+rice-dock@ib-hussain
+rice-top-bar@ib-hussain
+start-overlay-in-application-view@Hex_cz
+system-monitor@gnome-shell-extensions.gcampax.github.com
+ubuntu-appindicators@ubuntu.com
+user-theme@gnome-shell-extensions.gcampax.github.com
+web-search-provider@ubuntu.com
+
+--- Extensions (disabled) ---
+apps-menu@gnome-shell-extensions.gcampax.github.com
+auto-move-windows@gnome-shell-extensions.gcampax.github.com
+drive-menu@gnome-shell-extensions.gcampax.github.com
+light-style@gnome-shell-extensions.gcampax.github.com
+native-window-placement@gnome-shell-extensions.gcampax.github.com
+screenshot-window-sizer@gnome-shell-extensions.gcampax.github.com
+snapd-prompting@canonical.com
+snapd-search-provider@canonical.com
+status-icons@gnome-shell-extensions.gcampax.github.com
+tiling-assistant@ubuntu.com
+ubuntu-dock@ubuntu.com
+window-list@gnome-shell-extensions.gcampax.github.com
+windowsNavigator@gnome-shell-extensions.gcampax.github.com
+workspace-indicator@gnome-shell-extensions.gcampax.github.com

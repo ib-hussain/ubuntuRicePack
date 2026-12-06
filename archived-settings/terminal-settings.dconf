@@ -1,0 +1,18 @@
+[/]
+cursor-shape='ibeam'
+default-profile-uuid='b2198a371b8e1bda884aa6b66a8c978c'
+font-name='Noto Sans Mono 12'
+profile-uuids=['b2198a371b8e1bda884aa6b66a8c978c']
+use-system-font=false
+window-size=(uint32 158, uint32 36)
+
+[Profiles/b2198a371b8e1bda884aa6b66a8c978c]
+label='IB Glass Terminal'
+palette='IB-Glass'
+
+[Shortcuts]
+close-tab='<Control>w'
+move-next-tab='<Control>Tab'
+move-previous-tab='<Shift><Control>Tab'
+new-tab='<Control>t'
+undo-close-tab='<Shift><Control>z'

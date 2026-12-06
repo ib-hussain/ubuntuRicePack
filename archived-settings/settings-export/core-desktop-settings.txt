@@ -1,0 +1,376 @@
+### CORE DESKTOP SETTINGS ###
+org.gnome.desktop.a11y|always-show-text-caret|false
+org.gnome.desktop.a11y|always-show-universal-access-status|false
+org.gnome.desktop.a11y.magnifier|brightness-blue|0.0
+org.gnome.desktop.a11y.magnifier|brightness-green|0.0
+org.gnome.desktop.a11y.magnifier|brightness-red|0.0
+org.gnome.desktop.a11y.magnifier|caret-tracking|'centered'
+org.gnome.desktop.a11y.magnifier|color-saturation|1.0
+org.gnome.desktop.a11y.magnifier|contrast-blue|0.0
+org.gnome.desktop.a11y.magnifier|contrast-green|0.0
+org.gnome.desktop.a11y.magnifier|contrast-red|0.0
+org.gnome.desktop.a11y.magnifier|cross-hairs-clip|false
+org.gnome.desktop.a11y.magnifier|cross-hairs-color|'#ff0000'
+org.gnome.desktop.a11y.magnifier|cross-hairs-length|58
+org.gnome.desktop.a11y.magnifier|cross-hairs-opacity|0.66000000000000003
+org.gnome.desktop.a11y.magnifier|cross-hairs-thickness|8
+org.gnome.desktop.a11y.magnifier|focus-tracking|'proportional'
+org.gnome.desktop.a11y.magnifier|invert-lightness|false
+org.gnome.desktop.a11y.magnifier|lens-mode|false
+org.gnome.desktop.a11y.magnifier|mag-factor|1.0
+org.gnome.desktop.a11y.magnifier|mouse-tracking|'proportional'
+org.gnome.desktop.a11y.magnifier|screen-position|'full-screen'
+org.gnome.desktop.a11y.magnifier|scroll-at-edges|false
+org.gnome.desktop.a11y.magnifier|show-cross-hairs|false
+org.gnome.desktop.background|color-shading-type|'solid'
+org.gnome.desktop.background|picture-opacity|100
+org.gnome.desktop.background|picture-options|'scaled'
+org.gnome.desktop.background|picture-uri|'file:///home/ibrahim/.local/share/backgrounds/rice/wallpapers/IMG_4816%20%282%29.PNG'
+org.gnome.desktop.background|picture-uri-dark|'file:///home/ibrahim/.local/share/backgrounds/rice/wallpapers/IMG_4816%20%282%29.PNG'
+org.gnome.desktop.background|primary-color|'#000000'
+org.gnome.desktop.background|secondary-color|'#000000'
+org.gnome.desktop.background|show-desktop-icons|false
+org.gnome.desktop.screensaver|color-shading-type|'solid'
+org.gnome.desktop.screensaver|embedded-keyboard-command|''
+org.gnome.desktop.screensaver|embedded-keyboard-enabled|false
+org.gnome.desktop.screensaver|idle-activation-enabled|true
+org.gnome.desktop.screensaver|lock-delay|uint32 3600
+org.gnome.desktop.screensaver|lock-enabled|false
+org.gnome.desktop.screensaver|logout-command|''
+org.gnome.desktop.screensaver|logout-delay|uint32 7200
+org.gnome.desktop.screensaver|logout-enabled|false
+org.gnome.desktop.screensaver|picture-opacity|100
+org.gnome.desktop.screensaver|picture-options|'scaled'
+org.gnome.desktop.screensaver|picture-uri|'file:///home/ibrahim/.local/share/backgrounds/rice/wallpapers/IMG_4816%20%282%29.PNG'
+org.gnome.desktop.screensaver|primary-color|'#000000'
+org.gnome.desktop.screensaver|restart-enabled|false
+org.gnome.desktop.screensaver|secondary-color|'#000000'
+org.gnome.desktop.screensaver|show-full-name-in-top-bar|true
+org.gnome.desktop.screensaver|status-message-enabled|true
+org.gnome.desktop.screensaver|ubuntu-lock-on-suspend|true
+org.gnome.desktop.screensaver|user-switch-enabled|true
+org.gnome.desktop.break-reminders|selected-breaks|@as []
+org.gnome.desktop.break-reminders.eyesight|countdown|false
+org.gnome.desktop.break-reminders.eyesight|delay-seconds|uint32 180
+org.gnome.desktop.break-reminders.eyesight|duration-seconds|uint32 20
+org.gnome.desktop.break-reminders.eyesight|fade-screen|true
+org.gnome.desktop.break-reminders.eyesight|interval-seconds|uint32 1200
+org.gnome.desktop.break-reminders.eyesight|lock-screen|false
+org.gnome.desktop.break-reminders.eyesight|notify|true
+org.gnome.desktop.break-reminders.eyesight|notify-overdue|true
+org.gnome.desktop.break-reminders.eyesight|notify-upcoming|false
+org.gnome.desktop.break-reminders.eyesight|play-sound|true
+org.gnome.desktop.break-reminders.movement|countdown|false
+org.gnome.desktop.break-reminders.movement|delay-seconds|uint32 180
+org.gnome.desktop.break-reminders.movement|duration-seconds|uint32 300
+org.gnome.desktop.break-reminders.movement|fade-screen|true
+org.gnome.desktop.break-reminders.movement|interval-seconds|uint32 1800
+org.gnome.desktop.break-reminders.movement|lock-screen|false
+org.gnome.desktop.break-reminders.movement|notify|true
+org.gnome.desktop.break-reminders.movement|notify-overdue|true
+org.gnome.desktop.break-reminders.movement|notify-upcoming|true
+org.gnome.desktop.break-reminders.movement|play-sound|true
+org.gnome.desktop.break-reminders.eyesight|countdown|false
+org.gnome.desktop.break-reminders.eyesight|delay-seconds|uint32 180
+org.gnome.desktop.break-reminders.eyesight|duration-seconds|uint32 20
+org.gnome.desktop.break-reminders.eyesight|fade-screen|true
+org.gnome.desktop.break-reminders.eyesight|interval-seconds|uint32 1200
+org.gnome.desktop.break-reminders.eyesight|lock-screen|false
+org.gnome.desktop.break-reminders.eyesight|notify|true
+org.gnome.desktop.break-reminders.eyesight|notify-overdue|true
+org.gnome.desktop.break-reminders.eyesight|notify-upcoming|false
+org.gnome.desktop.break-reminders.eyesight|play-sound|true
+org.gnome.desktop.break-reminders.movement|countdown|false
+org.gnome.desktop.break-reminders.movement|delay-seconds|uint32 180
+org.gnome.desktop.break-reminders.movement|duration-seconds|uint32 300
+org.gnome.desktop.break-reminders.movement|fade-screen|true
+org.gnome.desktop.break-reminders.movement|interval-seconds|uint32 1800
+org.gnome.desktop.break-reminders.movement|lock-screen|false
+org.gnome.desktop.break-reminders.movement|notify|true
+org.gnome.desktop.break-reminders.movement|notify-overdue|true
+org.gnome.desktop.break-reminders.movement|notify-upcoming|true
+org.gnome.desktop.break-reminders.movement|play-sound|true
+org.gnome.desktop.calendar|show-weekdate|true
+org.gnome.desktop.calendar|week-start-day|'monday'
+org.gnome.desktop.datetime|automatic-timezone|true
+org.gnome.desktop.input-sources|current|uint32 0
+org.gnome.desktop.input-sources|mru-sources|@a(ss) []
+org.gnome.desktop.input-sources|per-window|false
+org.gnome.desktop.input-sources|show-all-sources|false
+org.gnome.desktop.input-sources|sources|[('xkb', 'us')]
+org.gnome.desktop.input-sources|xkb-model|'pc105+inet'
+org.gnome.desktop.input-sources|xkb-options|@as []
+org.gnome.desktop.interface|accent-color|'blue'
+org.gnome.desktop.interface|avatar-directories|@as []
+org.gnome.desktop.interface|can-change-accels|false
+org.gnome.desktop.interface|clock-format|'24h'
+org.gnome.desktop.interface|clock-show-date|true
+org.gnome.desktop.interface|clock-show-seconds|false
+org.gnome.desktop.interface|clock-show-weekday|true
+org.gnome.desktop.interface|color-scheme|'prefer-dark'
+org.gnome.desktop.interface|cursor-blink|true
+org.gnome.desktop.interface|cursor-blink-time|1200
+org.gnome.desktop.interface|cursor-blink-timeout|10
+org.gnome.desktop.interface|cursor-size|24
+org.gnome.desktop.interface|cursor-theme|'Adwaita'
+org.gnome.desktop.interface|document-font-name|'Adwaita Sans 12'
+org.gnome.desktop.interface|enable-animations|true
+org.gnome.desktop.interface|enable-hot-corners|false
+org.gnome.desktop.interface|font-antialiasing|'grayscale'
+org.gnome.desktop.interface|font-hinting|'slight'
+org.gnome.desktop.interface|font-name|'Adwaita Sans 11'
+org.gnome.desktop.interface|font-rendering|'automatic'
+org.gnome.desktop.interface|font-rgba-order|'rgb'
+org.gnome.desktop.interface|gtk-color-palette|'black:white:gray50:red:purple:blue:light blue:green:yellow:orange:lavender:brown:goldenrod4:dodger blue:pink:light green:gray10:gray30:gray75:gray90'
+org.gnome.desktop.interface|gtk-color-scheme|''
+org.gnome.desktop.interface|gtk-enable-primary-paste|false
+org.gnome.desktop.interface|gtk-im-module|''
+org.gnome.desktop.interface|gtk-im-preedit-style|'callback'
+org.gnome.desktop.interface|gtk-im-status-style|'callback'
+org.gnome.desktop.interface|gtk-key-theme|'Default'
+org.gnome.desktop.interface|gtk-theme|'MacTahoe-Dark-blue'
+org.gnome.desktop.interface|gtk-timeout-initial|200
+org.gnome.desktop.interface|gtk-timeout-repeat|20
+org.gnome.desktop.interface|icon-theme|'Papirus-Dark'
+org.gnome.desktop.interface|locate-pointer|false
+org.gnome.desktop.interface|menubar-accel|'F10'
+org.gnome.desktop.interface|menubar-detachable|false
+org.gnome.desktop.interface|menus-have-tearoff|false
+org.gnome.desktop.interface|monospace-font-name|'Adwaita Mono 11'
+org.gnome.desktop.interface|overlay-scrolling|true
+org.gnome.desktop.interface|scaling-factor|uint32 0
+org.gnome.desktop.interface|show-battery-percentage|true
+org.gnome.desktop.interface|text-scaling-factor|1.0
+org.gnome.desktop.interface|toolbar-detachable|false
+org.gnome.desktop.interface|toolbar-icons-size|'large'
+org.gnome.desktop.interface|toolbar-style|'both-horiz'
+org.gnome.desktop.interface|toolkit-accessibility|false
+org.gnome.desktop.lockdown|disable-application-handlers|false
+org.gnome.desktop.lockdown|disable-command-line|false
+org.gnome.desktop.lockdown|disable-lock-screen|false
+org.gnome.desktop.lockdown|disable-log-out|false
+org.gnome.desktop.lockdown|disable-print-setup|false
+org.gnome.desktop.lockdown|disable-printing|false
+org.gnome.desktop.lockdown|disable-save-to-disk|false
+org.gnome.desktop.lockdown|disable-show-password|false
+org.gnome.desktop.lockdown|disable-user-switching|false
+org.gnome.desktop.lockdown|mount-removable-storage-devices-as-read-only|false
+org.gnome.desktop.lockdown|user-administration-disabled|false
+org.gnome.desktop.media-handling|automount|true
+org.gnome.desktop.media-handling|automount-open|true
+org.gnome.desktop.media-handling|autorun-never|true
+org.gnome.desktop.media-handling|autorun-x-content-ignore|@as []
+org.gnome.desktop.media-handling|autorun-x-content-open-folder|@as []
+org.gnome.desktop.media-handling|autorun-x-content-start-app|['x-content/unix-software', 'x-content/ostree-repository']
+org.gnome.desktop.notifications|application-children|['gnome-about-panel', 'org-gnome-systemmonitor', 'gnome-power-panel', 'google-chrome', 'code', 'org-gnome-nautilus', 'org-flameshot-flameshot', 'org-gnome-terminal-preferences', 'org-gnome-extensions', 'org-gnome-software', 'org-gnome-ptyxis', 'org-gnome-baobab', 'audacious', 'update-manager']
+org.gnome.desktop.notifications|show-banners|true
+org.gnome.desktop.notifications|show-in-lock-screen|false
+org.gnome.desktop.privacy|disable-camera|false
+org.gnome.desktop.privacy|disable-microphone|false
+org.gnome.desktop.privacy|disable-sound-output|false
+org.gnome.desktop.privacy|hide-identity|false
+org.gnome.desktop.privacy|old-files-age|uint32 30
+org.gnome.desktop.privacy|privacy-screen|false
+org.gnome.desktop.privacy|recent-files-max-age|-1
+org.gnome.desktop.privacy|remember-app-usage|true
+org.gnome.desktop.privacy|remember-recent-files|true
+org.gnome.desktop.privacy|remove-old-temp-files|false
+org.gnome.desktop.privacy|remove-old-trash-files|false
+org.gnome.desktop.privacy|report-technical-problems|false
+org.gnome.desktop.privacy|send-software-usage-stats|false
+org.gnome.desktop.privacy|show-full-name-in-top-bar|true
+org.gnome.desktop.privacy|usb-protection|true
+org.gnome.desktop.privacy|usb-protection-level|'lockscreen'
+org.gnome.desktop.peripherals.keyboard|delay|uint32 500
+org.gnome.desktop.peripherals.keyboard|numlock-state|true
+org.gnome.desktop.peripherals.keyboard|remember-numlock-state|true
+org.gnome.desktop.peripherals.keyboard|repeat|true
+org.gnome.desktop.peripherals.keyboard|repeat-interval|uint32 30
+org.gnome.desktop.peripherals.mouse|accel-profile|'default'
+org.gnome.desktop.peripherals.mouse|double-click|400
+org.gnome.desktop.peripherals.mouse|drag-threshold|8
+org.gnome.desktop.peripherals.mouse|left-handed|false
+org.gnome.desktop.peripherals.mouse|middle-click-emulation|false
+org.gnome.desktop.peripherals.mouse|natural-scroll|false
+org.gnome.desktop.peripherals.mouse|speed|1.0
+org.gnome.desktop.peripherals.touchpad|accel-profile|'default'
+org.gnome.desktop.peripherals.touchpad|click-method|'fingers'
+org.gnome.desktop.peripherals.touchpad|disable-while-typing|true
+org.gnome.desktop.peripherals.touchpad|disable-while-typing-timeout|uint32 500
+org.gnome.desktop.peripherals.touchpad|edge-scrolling-enabled|false
+org.gnome.desktop.peripherals.touchpad|left-handed|'mouse'
+org.gnome.desktop.peripherals.touchpad|middle-click-emulation|false
+org.gnome.desktop.peripherals.touchpad|natural-scroll|true
+org.gnome.desktop.peripherals.touchpad|send-events|'enabled'
+org.gnome.desktop.peripherals.touchpad|speed|0.0
+org.gnome.desktop.peripherals.touchpad|tap-and-drag|true
+org.gnome.desktop.peripherals.touchpad|tap-and-drag-lock|false
+org.gnome.desktop.peripherals.touchpad|tap-button-map|'default'
+org.gnome.desktop.peripherals.touchpad|tap-to-click|true
+org.gnome.desktop.peripherals.touchpad|two-finger-scrolling-enabled|true
+org.gnome.desktop.screen-time-limits|daily-limit-enabled|false
+org.gnome.desktop.screen-time-limits|daily-limit-seconds|uint32 28800
+org.gnome.desktop.screen-time-limits|grayscale|true
+org.gnome.desktop.screen-time-limits|history-enabled|true
+org.gnome.desktop.search-providers|disable-external|false
+org.gnome.desktop.search-providers|disabled|@as []
+org.gnome.desktop.search-providers|enabled|@as []
+org.gnome.desktop.search-providers|sort-order|['org.gnome.Settings.desktop', 'org.gnome.Contacts.desktop', 'org.gnome.Nautilus.desktop']
+org.gnome.desktop.session|idle-delay|uint32 0
+org.gnome.desktop.session|save-restore|true
+org.gnome.desktop.session|session-name|'gnome'
+org.gnome.desktop.sound|allow-volume-above-100-percent|false
+org.gnome.desktop.sound|event-sounds|true
+org.gnome.desktop.sound|input-feedback-sounds|false
+org.gnome.desktop.sound|theme-name|'Yaru'
+org.gnome.desktop.thumbnail-cache|maximum-age|180
+org.gnome.desktop.thumbnail-cache|maximum-size|512
+org.gnome.desktop.thumbnailers|disable|@as []
+org.gnome.desktop.thumbnailers|disable-all|false
+org.gnome.desktop.wm.preferences|action-double-click-titlebar|'toggle-maximize'
+org.gnome.desktop.wm.preferences|action-middle-click-titlebar|'none'
+org.gnome.desktop.wm.preferences|action-right-click-titlebar|'menu'
+org.gnome.desktop.wm.preferences|audible-bell|true
+org.gnome.desktop.wm.preferences|auto-raise|false
+org.gnome.desktop.wm.preferences|auto-raise-delay|500
+org.gnome.desktop.wm.preferences|button-layout|':minimize,maximize,close'
+org.gnome.desktop.wm.preferences|disable-workarounds|false
+org.gnome.desktop.wm.preferences|focus-mode|'click'
+org.gnome.desktop.wm.preferences|focus-new-windows|'smart'
+org.gnome.desktop.wm.preferences|mouse-button-modifier|'disabled'
+org.gnome.desktop.wm.preferences|num-workspaces|1
+org.gnome.desktop.wm.preferences|raise-on-click|true
+org.gnome.desktop.wm.preferences|resize-with-right-button|false
+org.gnome.desktop.wm.preferences|theme|'Adwaita'
+org.gnome.desktop.wm.preferences|titlebar-font|'Adwaita Sans Bold 11'
+org.gnome.desktop.wm.preferences|titlebar-uses-system-font|true
+org.gnome.desktop.wm.preferences|visual-bell|false
+org.gnome.desktop.wm.preferences|visual-bell-type|'fullscreen-flash'
+org.gnome.desktop.wm.preferences|workspace-names|@as []
+org.gnome.mutter|attach-modal-dialogs|true
+org.gnome.mutter|auto-maximize|true
+org.gnome.mutter|center-new-windows|true
+org.gnome.mutter|check-alive-timeout|uint32 5000
+org.gnome.mutter|draggable-border-width|10
+org.gnome.mutter|dynamic-workspaces|false
+org.gnome.mutter|edge-tiling|true
+org.gnome.mutter|experimental-features|@as []
+org.gnome.mutter|focus-change-on-pointer-rest|true
+org.gnome.mutter|locate-pointer-key|'Control_L'
+org.gnome.mutter|output-luminance|@a(ssssud) []
+org.gnome.mutter|overlay-key|'Super_L'
+org.gnome.mutter|workspaces-only-on-primary|true
+org.gnome.mutter.keybindings|cancel-input-capture|['<Super><Shift>Escape']
+org.gnome.mutter.keybindings|rotate-monitor|['XF86RotateWindows']
+org.gnome.mutter.keybindings|switch-monitor|['<Super>p', 'XF86Display']
+org.gnome.mutter.keybindings|toggle-tiled-left|['<Super>Left']
+org.gnome.mutter.keybindings|toggle-tiled-right|['<Super>Right']
+org.gnome.mutter.wayland|xwayland-allow-byte-swapped-clients|false
+org.gnome.mutter.wayland|xwayland-allow-grabs|false
+org.gnome.mutter.wayland|xwayland-disable-extension|@as []
+org.gnome.mutter.wayland|xwayland-grab-access-rules|@as []
+org.gnome.mutter.wayland|xwayland-scaling-factor|0.0
+org.gnome.mutter.wayland.keybindings|restore-shortcuts|@as []
+org.gnome.mutter.wayland.keybindings|switch-to-session-1|['<Primary><Alt>F1']
+org.gnome.mutter.wayland.keybindings|switch-to-session-10|['<Primary><Alt>F10']
+org.gnome.mutter.wayland.keybindings|switch-to-session-11|['<Primary><Alt>F11']
+org.gnome.mutter.wayland.keybindings|switch-to-session-12|['<Primary><Alt>F12']
+org.gnome.mutter.wayland.keybindings|switch-to-session-2|['<Primary><Alt>F2']
+org.gnome.mutter.wayland.keybindings|switch-to-session-3|['<Primary><Alt>F3']
+org.gnome.mutter.wayland.keybindings|switch-to-session-4|['<Primary><Alt>F4']
+org.gnome.mutter.wayland.keybindings|switch-to-session-5|['<Primary><Alt>F5']
+org.gnome.mutter.wayland.keybindings|switch-to-session-6|['<Primary><Alt>F6']
+org.gnome.mutter.wayland.keybindings|switch-to-session-7|['<Primary><Alt>F7']
+org.gnome.mutter.wayland.keybindings|switch-to-session-8|['<Primary><Alt>F8']
+org.gnome.mutter.wayland.keybindings|switch-to-session-9|['<Primary><Alt>F9']
+org.gnome.shell|allow-extension-installation|true
+org.gnome.shell|always-show-log-out|false
+org.gnome.shell|app-picker-layout|[{'blueman-manager.desktop': <{'position': <0>}>, 'ca.desrt.dconf-editor.desktop': <{'position': <1>}>, 'com.mattjakeman.ExtensionManager.desktop': <{'position': <2>}>, 'org.flameshot.Flameshot.desktop': <{'position': <3>}>, 'htop.desktop': <{'position': <4>}>, 'org.gnome.Screenshot.desktop': <{'position': <5>}>, 'btop.desktop': <{'position': <6>}>, 'org.pulseaudio.pavucontrol.desktop': <{'position': <7>}>, 'System': <{'position': <8>}>, 'org.gnome.SystemMonitor.desktop': <{'position': <9>}>, 'io.github.celluloid_player.Celluloid.desktop': <{'position': <10>}>, 'Utilities': <{'position': <11>}>, 'gparted.desktop': <{'position': <12>}>, 'org.gnome.gThumb.desktop': <{'position': <13>}>, 'mpv.desktop': <{'position': <14>}>, 'libreoffice-math.desktop': <{'position': <15>}>, 'libreoffice-impress.desktop': <{'position': <16>}>, 'libreoffice-writer.desktop': <{'position': <17>}>}, {'vlc.desktop': <{'position': <0>}>, 'org.gnome.Software.desktop': <{'position': <1>}>, 'org.gnome.baobab.desktop': <{'position': <2>}>, 'org.gnome.DiskUtility.desktop': <{'position': <3>}>, 'org.gnome.TextEditor.desktop': <{'position': <4>}>, 'org.qbittorrent.qBittorrent.desktop': <{'position': <5>}>, 'org.gnome.Calculator.desktop': <{'position': <6>}>, 'org.gnome.Characters.desktop': <{'position': <7>}>, 'org.gnome.clocks.desktop': <{'position': <8>}>, 'cmatrix.desktop': <{'position': <9>}>, 'org.gnome.font-viewer.desktop': <{'position': <10>}>, 'org.gnome.Yelp.desktop': <{'position': <11>}>, 'display-im7.q16.desktop': <{'position': <12>}>, 'gnome-language-selector.desktop': <{'position': <13>}>, 'org.gnome.Logs.desktop': <{'position': <14>}>, 'org.gnome.seahorse.Application.desktop': <{'position': <15>}>, 'net.nokyan.Resources.desktop': <{'position': <16>}>, 'update-manager.desktop': <{'position': <17>}>, 'org.gnome.Sysprof.desktop': <{'position': <18>}>, 'libreoffice-startcenter.desktop': <{'position': <19>}>, 'libreoffice-base.desktop': <{'position': <20>}>, 'libreoffice-calc.desktop': <{'position': <21>}>, 'libreoffice-draw.desktop': <{'position': <22>}>, 'bt-connect.desktop': <{'position': <23>}>, 'org.gnome.Settings.desktop': <{'position': <24>}>}, {'ib-power-menu.desktop': <{'position': <0>}>, 'chrome-profile1.desktop': <{'position': <1>}>, 'chrome-profile2.desktop': <{'position': <2>}>, 'openwebui.desktop': <{'position': <3>}>}]
+org.gnome.shell|command-history|@as []
+org.gnome.shell|development-tools|true
+org.gnome.shell|disable-extension-version-validation|false
+org.gnome.shell|disable-user-extensions|false
+org.gnome.shell|disabled-extensions|['apps-menu@gnome-shell-extensions.gcampax.github.com', 'auto-move-windows@gnome-shell-extensions.gcampax.github.com', 'drive-menu@gnome-shell-extensions.gcampax.github.com', 'light-style@gnome-shell-extensions.gcampax.github.com', 'native-window-placement@gnome-shell-extensions.gcampax.github.com', 'screenshot-window-sizer@gnome-shell-extensions.gcampax.github.com', 'status-icons@gnome-shell-extensions.gcampax.github.com', 'window-list@gnome-shell-extensions.gcampax.github.com', 'windowsNavigator@gnome-shell-extensions.gcampax.github.com', 'workspace-indicator@gnome-shell-extensions.gcampax.github.com', 'ubuntu-dock@ubuntu.com', 'tiling-assistant@ubuntu.com', 'snapd-prompting@canonical.com', 'snapd-search-provider@canonical.com']
+org.gnome.shell|enabled-extensions|['rice-dock@ib-hussain', 'rice-top-bar@ib-hussain', 'start-overlay-in-application-view@Hex_cz', 'launch-new-instance@gnome-shell-extensions.gcampax.github.com', 'places-menu@gnome-shell-extensions.gcampax.github.com', 'system-monitor@gnome-shell-extensions.gcampax.github.com', 'user-theme@gnome-shell-extensions.gcampax.github.com', 'ding@rastersoft.com', 'web-search-provider@ubuntu.com', 'ubuntu-appindicators@ubuntu.com']
+org.gnome.shell|favorite-apps|['org.gnome.Nautilus.desktop', 'code.desktop', 'org.gnome.Ptyxis.desktop', 'audacious.desktop', 'google-chrome.desktop']
+org.gnome.shell|last-selected-power-profile|'performance'
+org.gnome.shell|looking-glass-history|@as []
+org.gnome.shell|remember-mount-password|false
+org.gnome.shell|start-in-overview|false
+org.gnome.shell|welcome-dialog-last-shown-version|'50.1'
+org.gnome.shell.app-switcher|current-workspace-only|false
+org.gnome.shell.keybindings|focus-active-notification|['<Super>n']
+org.gnome.shell.keybindings|open-new-window-application-1|['<Super><Control>1']
+org.gnome.shell.keybindings|open-new-window-application-2|['<Super><Control>2']
+org.gnome.shell.keybindings|open-new-window-application-3|['<Super><Control>3']
+org.gnome.shell.keybindings|open-new-window-application-4|['<Super><Control>4']
+org.gnome.shell.keybindings|open-new-window-application-5|['<Super><Control>5']
+org.gnome.shell.keybindings|open-new-window-application-6|['<Super><Control>6']
+org.gnome.shell.keybindings|open-new-window-application-7|['<Super><Control>7']
+org.gnome.shell.keybindings|open-new-window-application-8|['<Super><Control>8']
+org.gnome.shell.keybindings|open-new-window-application-9|['<Super><Control>9']
+org.gnome.shell.keybindings|screen-brightness-cycle|['XF86MonBrightnessCycle']
+org.gnome.shell.keybindings|screen-brightness-cycle-monitor|['<Shift>XF86MonBrightnessCycle']
+org.gnome.shell.keybindings|screen-brightness-down|['XF86MonBrightnessDown']
+org.gnome.shell.keybindings|screen-brightness-down-monitor|['<Shift>XF86MonBrightnessDown']
+org.gnome.shell.keybindings|screen-brightness-up|['XF86MonBrightnessUp']
+org.gnome.shell.keybindings|screen-brightness-up-monitor|['<Shift>XF86MonBrightnessUp']
+org.gnome.shell.keybindings|screenshot|['<Shift><Super>s']
+org.gnome.shell.keybindings|screenshot-window|@as []
+org.gnome.shell.keybindings|shift-overview-down|['<Super><Alt>Down']
+org.gnome.shell.keybindings|shift-overview-up|['<Super><Alt>Up']
+org.gnome.shell.keybindings|show-screen-recording-ui|['<Shift><Super>r']
+org.gnome.shell.keybindings|show-screenshot-ui|['Print']
+org.gnome.shell.keybindings|switch-to-application-1|['<Super>1']
+org.gnome.shell.keybindings|switch-to-application-2|['<Super>2']
+org.gnome.shell.keybindings|switch-to-application-3|['<Super>3']
+org.gnome.shell.keybindings|switch-to-application-4|['<Super>4']
+org.gnome.shell.keybindings|switch-to-application-5|['<Super>5']
+org.gnome.shell.keybindings|switch-to-application-6|['<Super>6']
+org.gnome.shell.keybindings|switch-to-application-7|['<Super>7']
+org.gnome.shell.keybindings|switch-to-application-8|['<Super>8']
+org.gnome.shell.keybindings|switch-to-application-9|['<Super>9']
+org.gnome.shell.keybindings|toggle-application-view|@as []
+org.gnome.shell.keybindings|toggle-message-tray|@as []
+org.gnome.shell.keybindings|toggle-overview|['<Super>Tab']
+org.gnome.shell.keybindings|toggle-quick-settings|['<Super>a']
+org.gnome.shell.weather|automatic-location|false
+org.gnome.shell.weather|locations|@av []
+org.gnome.shell.window-switcher|app-icon-mode|'both'
+org.gnome.shell.window-switcher|current-workspace-only|true
+org.gnome.shell.world-clocks|locations|@av []
+org.gnome.shell.app-switcher|current-workspace-only|false
+org.gnome.shell.window-switcher|app-icon-mode|'both'
+org.gnome.shell.window-switcher|current-workspace-only|true
+org.gnome.settings-daemon.plugins.color|night-light-enabled|false
+org.gnome.settings-daemon.plugins.color|night-light-last-coordinates|(91.0, 181.0)
+org.gnome.settings-daemon.plugins.color|night-light-schedule-automatic|false
+org.gnome.settings-daemon.plugins.color|night-light-schedule-from|20.0
+org.gnome.settings-daemon.plugins.color|night-light-schedule-to|6.0
+org.gnome.settings-daemon.plugins.color|night-light-temperature|uint32 2700
+org.gnome.settings-daemon.plugins.color|recalibrate-display-threshold|uint32 0
+org.gnome.settings-daemon.plugins.color|recalibrate-printer-threshold|uint32 0
+org.gnome.settings-daemon.plugins.housekeeping|donation-reminder-enabled|true
+org.gnome.settings-daemon.plugins.housekeeping|donation-reminder-last-shown|int64 1787656318488855
+org.gnome.settings-daemon.plugins.housekeeping|free-percent-notify|0.050000000000000003
+org.gnome.settings-daemon.plugins.housekeeping|free-percent-notify-again|0.01
+org.gnome.settings-daemon.plugins.housekeeping|free-size-gb-no-notify|1
+org.gnome.settings-daemon.plugins.housekeeping|ignore-paths|@as []
+org.gnome.settings-daemon.plugins.housekeeping|min-notify-period|10
+org.gnome.settings-daemon.plugins.power|ambient-enabled|true
+org.gnome.settings-daemon.plugins.power|idle-brightness|30
+org.gnome.settings-daemon.plugins.power|idle-dim|true
+org.gnome.settings-daemon.plugins.power|lid-close-ac-action|'suspend'
+org.gnome.settings-daemon.plugins.power|lid-close-battery-action|'suspend'
+org.gnome.settings-daemon.plugins.power|lid-close-suspend-with-external-monitor|false
+org.gnome.settings-daemon.plugins.power|power-button-action|'interactive'
+org.gnome.settings-daemon.plugins.power|power-saver-profile-on-low-battery|true
+org.gnome.settings-daemon.plugins.power|sleep-inactive-ac-timeout|900
+org.gnome.settings-daemon.plugins.power|sleep-inactive-ac-type|'suspend'
+org.gnome.settings-daemon.plugins.power|sleep-inactive-battery-timeout|900
+org.gnome.settings-daemon.plugins.power|sleep-inactive-battery-type|'suspend'
+org.gnome.settings-daemon.plugins.xsettings|disabled-gtk-modules|@as []
+org.gnome.settings-daemon.plugins.xsettings|enabled-gtk-modules|@as []
+org.gnome.settings-daemon.plugins.xsettings|overrides|@a{sv} {}
+org.gnome.desktop.default-applications.terminal|exec|'xdg-terminal-exec'
+org.gnome.desktop.default-applications.terminal|exec-arg|'--'
