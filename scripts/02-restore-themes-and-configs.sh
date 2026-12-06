@@ -85,9 +85,9 @@ restore_common_configuration() {
 
     log "Restoring configuration shared by desktop Ubuntu and WSL."
 
-    destination="$TARGET_HOME/.local/bin"
-    backup_path "$destination"
-    copy_dir_contents "$REPO_ROOT/configs/local-bin" "$destination"
+    # destination="$TARGET_HOME/.local/bin"
+    # backup_path "$destination"
+    # copy_dir_contents "$REPO_ROOT/configs/local-bin" "$destination"
 
     destination="$TARGET_HOME/.config/fastfetch"
     backup_path "$destination"
