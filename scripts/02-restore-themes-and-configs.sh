@@ -91,16 +91,6 @@ restore_common_configuration() {
             -type f \
             -exec chmod u+x {} +
     fi
-
-    if [[ "$RESTORE_CLUSTER_WORK" == "1" &&
-        -d "$REPO_ROOT/cluster-work" ]]
-    then
-        destination="$TARGET_HOME/Downloads/cluster-work"
-        backup_path "$destination"
-        copy_dir_contents "$REPO_ROOT/cluster-work" "$destination"
-    else
-        log "cluster-work restore was disabled or the source directory is absent."
-    fi
 }
 
 install_theme_assets() {
