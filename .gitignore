@@ -20,3 +20,6 @@ archive-settings/*
 /logss/
 **/__pycache__/
 *.py[cod]
+
+home-dir/.local/share/fonts/NerdFonts/JetBrainsMono/
+home-dir/.local/share/fonts/NerdFonts/Noto/
