@@ -82,9 +82,7 @@ report_path() {
 
 restore_common_configuration() {
     local destination=""
-
     log "Restoring configuration shared by desktop Ubuntu and WSL."
-
     if [[ -d "$TARGET_HOME/.local/bin" ]]; then
         find "$TARGET_HOME/.local/bin" \
             -maxdepth 1 \
@@ -145,12 +143,12 @@ restore_desktop_configuration() {
 
     install_theme_assets
 
-    for config_name in gtk-3.0 gtk-4.0; do
-        source="$REPO_ROOT/configs/$config_name"
-        destination="$TARGET_HOME/.config/$config_name"
-        backup_path "$destination"
-        copy_dir_contents "$source" "$destination"
-    done
+    # for config_name in gtk-3.0 gtk-4.0; do
+    #     source="$REPO_ROOT/configs/$config_name"
+    #     destination="$TARGET_HOME/.config/$config_name"
+    #     backup_path "$destination"
+    #     copy_dir_contents "$source" "$destination"
+    # done
 
     source="$REPO_ROOT/configs/autostart"
     destination="$TARGET_HOME/.config/autostart"
