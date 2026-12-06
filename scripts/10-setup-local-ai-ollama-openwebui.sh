@@ -186,7 +186,7 @@ wait_for_url "http://127.0.0.1:$OPENWEBUI_PORT/health" 120 ||
 
 create_openwebui_launcher() {
     local application_dir="$HOME/.local/share/applications"
-    local icon_dir="$HOME/.local/share/icons/hicolor/scalable/apps"
+    local icon_dir="$HOME/.local/share/icons/apps"
     local desktop_dir=""
     local icon_name="applications-internet"
     local icon_source=""
@@ -196,8 +196,6 @@ create_openwebui_launcher() {
 
     for candidate in \
         "$REPO_ROOT/assets/arch-icons/open-webui.svg" \
-        "$REPO_ROOT/assets/open-webui.svg" \
-        "$REPO_ROOT/assets/openwebui.svg"
     do
         if [[ -f "$candidate" ]]; then
             icon_source="$candidate"
@@ -210,29 +208,7 @@ create_openwebui_launcher() {
         icon_name="openwebui"
     fi
 
-    tee "$HOME/.local/bin/openwebui-launcher" >/dev/null <<LAUNCHER
-#!/usr/bin/env bash
-set -Eeuo pipefail
-url="http://127.0.0.1:$OPENWEBUI_PORT"
-if command -v google-chrome-stable >/dev/null 2>&1; then
-    exec google-chrome-stable --app="\$url" --class=OpenWebUI
-fi
-exec xdg-open "\$url"
-LAUNCHER
     chmod 0755 "$HOME/.local/bin/openwebui-launcher"
-
-    tee "$desktop_file" >/dev/null <<DESKTOP
-[Desktop Entry]
-Type=Application
-Version=1.0
-Name=Open WebUI
-Comment=Local AI chat interface powered by Ollama
-Exec=$HOME/.local/bin/openwebui-launcher
-Icon=$icon_name
-Terminal=false
-Categories=Development;Utility;Network;
-StartupNotify=true
-DESKTOP
     chmod 0755 "$desktop_file"
 
     if ! is_wsl; then
