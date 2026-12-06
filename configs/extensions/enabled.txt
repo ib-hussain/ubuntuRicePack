@@ -1,0 +1,10 @@
+rice-top-bar@ib-hussain
+start-overlay-in-application-view@Hex_cz
+arch-style-dock@ib-hussain
+ding@rastersoft.com
+ubuntu-appindicators@ubuntu.com
+web-search-provider@ubuntu.com
+launch-new-instance@gnome-shell-extensions.gcampax.github.com
+places-menu@gnome-shell-extensions.gcampax.github.com
+system-monitor@gnome-shell-extensions.gcampax.github.com
+user-theme@gnome-shell-extensions.gcampax.github.com
